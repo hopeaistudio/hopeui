@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT */
+/**
+ * @hopeui/ui — Tailwind CSS v4 Source Registration
+ *
+ * Tailwind CSS v4 skips node_modules by default. Importing this file registers
+ * the published JavaScript bundle of @hopeui/ui as a @source directory so every
+ * utility class referenced by components is emitted into the consumer CSS.
+ */
+
+@source './dist';
+@source not './dist/**/*.map';
+@source not './dist/**/*.d.ts';

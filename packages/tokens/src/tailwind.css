@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MIT */
+/**
+ * @hopeui/tokens — Tailwind CSS v4 Semantic Theme Bridge
+ *
+ * Consumer stylesheets must import "tailwindcss" and "@hopeui/tokens/tokens.css"
+ * before importing this file. Every declaration uses distinct left/right names
+ * so @theme inline resolves dynamically at runtime without self-referencing.
+ */
+
+@theme inline {
+  --color-canvas: rgb(var(--color-surface));
+  --color-panel: rgb(var(--color-panel-bg));
+  --color-panel-2: rgb(var(--color-panel-bg-subtle));
+  --color-line: rgb(var(--color-border));
+  --color-fg: rgb(var(--color-text-primary));
+  --color-fg-muted: rgb(var(--color-text-secondary));
+  --color-fg-faint: rgb(var(--color-text-muted));
+  --color-field: rgb(var(--color-input-bg));
+  --color-field-focus: rgb(var(--color-input-bg-focus));
+  --color-primary: rgb(var(--color-accent));
+  --color-primary-hover: rgb(var(--color-accent-hover));
+  --color-on-primary: rgb(var(--color-on-accent));
+  --color-primary-text: rgb(var(--color-accent-text));
+  --color-ok: rgb(var(--color-success-text));
+  --color-destructive: rgb(var(--color-danger-text));
+  --color-warning: rgb(var(--color-warn-text));
+  --radius-sm: var(--token-radius-sm);
+  --radius-md: var(--token-radius-md);
+  --radius-lg: var(--token-radius-lg);
+}

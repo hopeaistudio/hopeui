@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@hopeui/tokens/tokens.css';
+@import '@hopeui/tokens/tailwind.css';
+@import '@hopeui/ui/styles.css';
+@source not './**/__tests__/**';
+@source not './**/*.test.ts';
+@source not './**/*.test.tsx';
