@@ -1,0 +1,300 @@
+{
+  "name": "@hopeui/ui",
+  "version": "0.2.0",
+  "description": "Accessible React 19 UI primitives and composite components built on Base UI, CVA, TanStack Table v9, and Tailwind CSS v4.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./accordion": {
+      "types": "./dist/entries/accordion.d.ts",
+      "import": "./dist/entries/accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/entries/alert.d.ts",
+      "import": "./dist/entries/alert.js"
+    },
+    "./avatar": {
+      "types": "./dist/entries/avatar.d.ts",
+      "import": "./dist/entries/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/entries/badge.d.ts",
+      "import": "./dist/entries/badge.js"
+    },
+    "./banner": {
+      "types": "./dist/entries/banner.d.ts",
+      "import": "./dist/entries/banner.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/entries/breadcrumb.d.ts",
+      "import": "./dist/entries/breadcrumb.js"
+    },
+    "./button": {
+      "types": "./dist/entries/button.d.ts",
+      "import": "./dist/entries/button.js"
+    },
+    "./card": {
+      "types": "./dist/entries/card.d.ts",
+      "import": "./dist/entries/card.js"
+    },
+    "./checkbox": {
+      "types": "./dist/entries/checkbox.d.ts",
+      "import": "./dist/entries/checkbox.js"
+    },
+    "./collapsible": {
+      "types": "./dist/entries/collapsible.d.ts",
+      "import": "./dist/entries/collapsible.js"
+    },
+    "./column-chooser": {
+      "types": "./dist/entries/column-chooser.d.ts",
+      "import": "./dist/entries/column-chooser.js"
+    },
+    "./combobox": {
+      "types": "./dist/entries/combobox.d.ts",
+      "import": "./dist/entries/combobox.js"
+    },
+    "./command-palette": {
+      "types": "./dist/entries/command-palette.d.ts",
+      "import": "./dist/entries/command-palette.js"
+    },
+    "./confirm-dialog": {
+      "types": "./dist/entries/confirm-dialog.d.ts",
+      "import": "./dist/entries/confirm-dialog.js"
+    },
+    "./copy-button": {
+      "types": "./dist/entries/copy-button.d.ts",
+      "import": "./dist/entries/copy-button.js"
+    },
+    "./cursor-pagination": {
+      "types": "./dist/entries/cursor-pagination.d.ts",
+      "import": "./dist/entries/cursor-pagination.js"
+    },
+    "./data-table": {
+      "types": "./dist/entries/data-table.d.ts",
+      "import": "./dist/entries/data-table.js"
+    },
+    "./date-picker": {
+      "types": "./dist/entries/date-picker.d.ts",
+      "import": "./dist/entries/date-picker.js"
+    },
+    "./dialog": {
+      "types": "./dist/entries/dialog.d.ts",
+      "import": "./dist/entries/dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/entries/drawer.d.ts",
+      "import": "./dist/entries/drawer.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/entries/dropdown-menu.d.ts",
+      "import": "./dist/entries/dropdown-menu.js"
+    },
+    "./empty-state": {
+      "types": "./dist/entries/empty-state.d.ts",
+      "import": "./dist/entries/empty-state.js"
+    },
+    "./field": {
+      "types": "./dist/entries/field.d.ts",
+      "import": "./dist/entries/field.js"
+    },
+    "./form-grid": {
+      "types": "./dist/entries/form-grid.d.ts",
+      "import": "./dist/entries/form-grid.js"
+    },
+    "./hover-card": {
+      "types": "./dist/entries/hover-card.d.ts",
+      "import": "./dist/entries/hover-card.js"
+    },
+    "./input": {
+      "types": "./dist/entries/input.d.ts",
+      "import": "./dist/entries/input.js"
+    },
+    "./label": {
+      "types": "./dist/entries/label.d.ts",
+      "import": "./dist/entries/label.js"
+    },
+    "./locale-switcher": {
+      "types": "./dist/entries/locale-switcher.d.ts",
+      "import": "./dist/entries/locale-switcher.js"
+    },
+    "./messages": {
+      "types": "./dist/entries/messages.d.ts",
+      "import": "./dist/entries/messages.js"
+    },
+    "./number-input": {
+      "types": "./dist/entries/number-input.d.ts",
+      "import": "./dist/entries/number-input.js"
+    },
+    "./otp-input": {
+      "types": "./dist/entries/otp-input.d.ts",
+      "import": "./dist/entries/otp-input.js"
+    },
+    "./pagination": {
+      "types": "./dist/entries/pagination.d.ts",
+      "import": "./dist/entries/pagination.js"
+    },
+    "./password-input": {
+      "types": "./dist/entries/password-input.d.ts",
+      "import": "./dist/entries/password-input.js"
+    },
+    "./popover": {
+      "types": "./dist/entries/popover.d.ts",
+      "import": "./dist/entries/popover.js"
+    },
+    "./progress": {
+      "types": "./dist/entries/progress.d.ts",
+      "import": "./dist/entries/progress.js"
+    },
+    "./provider": {
+      "types": "./dist/entries/provider.d.ts",
+      "import": "./dist/entries/provider.js"
+    },
+    "./radio-group": {
+      "types": "./dist/entries/radio-group.d.ts",
+      "import": "./dist/entries/radio-group.js"
+    },
+    "./render-bridge": {
+      "types": "./dist/entries/render-bridge.d.ts",
+      "import": "./dist/entries/render-bridge.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/entries/scroll-area.d.ts",
+      "import": "./dist/entries/scroll-area.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/entries/segmented-control.d.ts",
+      "import": "./dist/entries/segmented-control.js"
+    },
+    "./select": {
+      "types": "./dist/entries/select.d.ts",
+      "import": "./dist/entries/select.js"
+    },
+    "./separator": {
+      "types": "./dist/entries/separator.d.ts",
+      "import": "./dist/entries/separator.js"
+    },
+    "./skeleton": {
+      "types": "./dist/entries/skeleton.d.ts",
+      "import": "./dist/entries/skeleton.js"
+    },
+    "./skip-link": {
+      "types": "./dist/entries/skip-link.d.ts",
+      "import": "./dist/entries/skip-link.js"
+    },
+    "./slider": {
+      "types": "./dist/entries/slider.d.ts",
+      "import": "./dist/entries/slider.js"
+    },
+    "./spinner": {
+      "types": "./dist/entries/spinner.d.ts",
+      "import": "./dist/entries/spinner.js"
+    },
+    "./status-pill": {
+      "types": "./dist/entries/status-pill.d.ts",
+      "import": "./dist/entries/status-pill.js"
+    },
+    "./switch": {
+      "types": "./dist/entries/switch.d.ts",
+      "import": "./dist/entries/switch.js"
+    },
+    "./table": {
+      "types": "./dist/entries/table.d.ts",
+      "import": "./dist/entries/table.js"
+    },
+    "./table-columns": {
+      "types": "./dist/entries/table-columns.d.ts",
+      "import": "./dist/entries/table-columns.js"
+    },
+    "./tabs": {
+      "types": "./dist/entries/tabs.d.ts",
+      "import": "./dist/entries/tabs.js"
+    },
+    "./theme-switcher": {
+      "types": "./dist/entries/theme-switcher.d.ts",
+      "import": "./dist/entries/theme-switcher.js"
+    },
+    "./toast": {
+      "types": "./dist/entries/toast.d.ts",
+      "import": "./dist/entries/toast.js"
+    },
+    "./toolbar": {
+      "types": "./dist/entries/toolbar.d.ts",
+      "import": "./dist/entries/toolbar.js"
+    },
+    "./tooltip": {
+      "types": "./dist/entries/tooltip.d.ts",
+      "import": "./dist/entries/tooltip.js"
+    },
+    "./typography": {
+      "types": "./dist/entries/typography.d.ts",
+      "import": "./dist/entries/typography.js"
+    },
+    "./utils": {
+      "types": "./dist/entries/utils.d.ts",
+      "import": "./dist/entries/utils.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hopeaistudio/hopeui.git",
+    "directory": "packages/ui"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "base-ui",
+    "tailwind",
+    "tailwindcss",
+    "a11y"
+  ],
+  "peerDependencies": {
+    "@hopeui/hooks": "^0.2.0",
+    "@hopeui/tokens": "^0.2.0",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "tailwindcss": ">=4"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@hopeui/core": "workspace:^",
+    "@tanstack/react-table": "^9.3.8",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.38.0",
+    "react-day-picker": "^10.0.3",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@hopeui/hooks": "workspace:*",
+    "@hopeui/tokens": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

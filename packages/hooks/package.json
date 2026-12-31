@@ -1,0 +1,173 @@
+{
+  "name": "@hopeui/hooks",
+  "version": "0.2.0",
+  "description": "SSR-safe React 19 hooks for state, timing, DOM, storage, and cross-tab idle session management.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./use-broadcast-channel": {
+      "types": "./dist/entries/use-broadcast-channel.d.ts",
+      "import": "./dist/entries/use-broadcast-channel.js"
+    },
+    "./use-click-outside": {
+      "types": "./dist/entries/use-click-outside.d.ts",
+      "import": "./dist/entries/use-click-outside.js"
+    },
+    "./use-clipboard": {
+      "types": "./dist/entries/use-clipboard.d.ts",
+      "import": "./dist/entries/use-clipboard.js"
+    },
+    "./use-controllable-state": {
+      "types": "./dist/entries/use-controllable-state.d.ts",
+      "import": "./dist/entries/use-controllable-state.js"
+    },
+    "./use-debounced-callback": {
+      "types": "./dist/entries/use-debounced-callback.d.ts",
+      "import": "./dist/entries/use-debounced-callback.js"
+    },
+    "./use-debounced-value": {
+      "types": "./dist/entries/use-debounced-value.d.ts",
+      "import": "./dist/entries/use-debounced-value.js"
+    },
+    "./use-disclosure": {
+      "types": "./dist/entries/use-disclosure.d.ts",
+      "import": "./dist/entries/use-disclosure.js"
+    },
+    "./use-document-visibility": {
+      "types": "./dist/entries/use-document-visibility.d.ts",
+      "import": "./dist/entries/use-document-visibility.js"
+    },
+    "./use-element-size": {
+      "types": "./dist/entries/use-element-size.d.ts",
+      "import": "./dist/entries/use-element-size.js"
+    },
+    "./use-event-callback": {
+      "types": "./dist/entries/use-event-callback.d.ts",
+      "import": "./dist/entries/use-event-callback.js"
+    },
+    "./use-event-listener": {
+      "types": "./dist/entries/use-event-listener.d.ts",
+      "import": "./dist/entries/use-event-listener.js"
+    },
+    "./use-hotkeys": {
+      "types": "./dist/entries/use-hotkeys.d.ts",
+      "import": "./dist/entries/use-hotkeys.js"
+    },
+    "./use-idle": {
+      "types": "./dist/entries/use-idle.d.ts",
+      "import": "./dist/entries/use-idle.js"
+    },
+    "./use-idle-logout": {
+      "types": "./dist/entries/use-idle-logout.d.ts",
+      "import": "./dist/entries/use-idle-logout.js"
+    },
+    "./use-intersection-observer": {
+      "types": "./dist/entries/use-intersection-observer.d.ts",
+      "import": "./dist/entries/use-intersection-observer.js"
+    },
+    "./use-interval": {
+      "types": "./dist/entries/use-interval.d.ts",
+      "import": "./dist/entries/use-interval.js"
+    },
+    "./use-is-client": {
+      "types": "./dist/entries/use-is-client.d.ts",
+      "import": "./dist/entries/use-is-client.js"
+    },
+    "./use-is-mobile": {
+      "types": "./dist/entries/use-is-mobile.d.ts",
+      "import": "./dist/entries/use-is-mobile.js"
+    },
+    "./use-isomorphic-layout-effect": {
+      "types": "./dist/entries/use-isomorphic-layout-effect.d.ts",
+      "import": "./dist/entries/use-isomorphic-layout-effect.js"
+    },
+    "./use-latest": {
+      "types": "./dist/entries/use-latest.d.ts",
+      "import": "./dist/entries/use-latest.js"
+    },
+    "./use-media-query": {
+      "types": "./dist/entries/use-media-query.d.ts",
+      "import": "./dist/entries/use-media-query.js"
+    },
+    "./use-network-status": {
+      "types": "./dist/entries/use-network-status.d.ts",
+      "import": "./dist/entries/use-network-status.js"
+    },
+    "./use-prefers-color-scheme": {
+      "types": "./dist/entries/use-prefers-color-scheme.d.ts",
+      "import": "./dist/entries/use-prefers-color-scheme.js"
+    },
+    "./use-prefers-reduced-motion": {
+      "types": "./dist/entries/use-prefers-reduced-motion.d.ts",
+      "import": "./dist/entries/use-prefers-reduced-motion.js"
+    },
+    "./use-previous": {
+      "types": "./dist/entries/use-previous.d.ts",
+      "import": "./dist/entries/use-previous.js"
+    },
+    "./use-storage-state": {
+      "types": "./dist/entries/use-storage-state.d.ts",
+      "import": "./dist/entries/use-storage-state.js"
+    },
+    "./use-throttled-callback": {
+      "types": "./dist/entries/use-throttled-callback.d.ts",
+      "import": "./dist/entries/use-throttled-callback.js"
+    },
+    "./use-timeout": {
+      "types": "./dist/entries/use-timeout.d.ts",
+      "import": "./dist/entries/use-timeout.js"
+    },
+    "./use-toggle": {
+      "types": "./dist/entries/use-toggle.d.ts",
+      "import": "./dist/entries/use-toggle.js"
+    },
+    "./use-unsaved-changes": {
+      "types": "./dist/entries/use-unsaved-changes.d.ts",
+      "import": "./dist/entries/use-unsaved-changes.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hopeaistudio/hopeui.git",
+    "directory": "packages/hooks"
+  },
+  "keywords": [
+    "react",
+    "hooks",
+    "react-hooks",
+    "ssr",
+    "broadcast-channel",
+    "idle-timeout",
+    "hotkeys",
+    "local-storage"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "dependencies": {
+    "@hopeui/core": "workspace:^"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

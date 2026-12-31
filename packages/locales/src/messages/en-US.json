@@ -1,0 +1,123 @@
+{
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "loading": "Loading",
+    "noData": "No data",
+    "copy": "Copy",
+    "copied": "Copied",
+    "retry": "Retry",
+    "clear": "Clear",
+    "dismiss": "Dismiss"
+  },
+  "alert": {
+    "dismiss": "Dismiss alert"
+  },
+  "toast": {
+    "region": "Notifications",
+    "close": "Close notification"
+  },
+  "progress": {
+    "label": "Progress"
+  },
+  "columnChooser": {
+    "button": "Columns",
+    "hiddenCount": "({count} hidden)",
+    "ariaLabel": "Column visibility settings",
+    "heading": "Visible columns",
+    "reset": "Reset to default",
+    "mobileHint": "Secondary columns are hidden by default on compact screens."
+  },
+  "tabBar": {
+    "label": "Section tabs"
+  },
+  "select": {
+    "placeholder": "Select an option"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}",
+    "pageOf": "Page {page} of {total}",
+    "pageSize": "Rows per page",
+    "loadMore": "Load more"
+  },
+  "combobox": {
+    "empty": "No results"
+  },
+  "commandPalette": {
+    "title": "Command palette",
+    "placeholder": "Type a command or search…",
+    "empty": "No results found"
+  },
+  "datePicker": {
+    "placeholder": "Pick a date",
+    "rangePlaceholder": "Pick a date range",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "passwordInput": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "otpInput": {
+    "label": "Verification code",
+    "digit": "Digit {index} of {total}"
+  },
+  "numberInput": {
+    "increment": "Increase",
+    "decrement": "Decrease"
+  },
+  "slider": {
+    "label": "Slider"
+  },
+  "themeSwitcher": {
+    "label": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System",
+    "accent": "Accent color",
+    "crimson": "Crimson",
+    "violet": "Violet",
+    "gold": "Gold",
+    "green": "Green",
+    "density": "Density",
+    "compact": "Compact",
+    "default": "Default",
+    "comfortable": "Comfortable"
+  },
+  "localeSwitcher": {
+    "label": "Language"
+  },
+  "skipLink": {
+    "label": "Skip to main content"
+  },
+  "emptyState": {
+    "title": "Nothing here yet"
+  },
+  "ai": {
+    "messageList": "Conversation",
+    "placeholder": "Ask anything…",
+    "send": "Send",
+    "stop": "Stop generating",
+    "regenerate": "Regenerate",
+    "attach": "Attach files",
+    "thinking": "Thinking…",
+    "thoughtFor": "Thought for {seconds}s",
+    "showReasoning": "Show reasoning",
+    "hideReasoning": "Hide reasoning",
+    "copyCode": "Copy code",
+    "reconnecting": "Reconnecting…",
+    "interrupted": "The response was interrupted.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "toolRunning": "Running {name}…",
+    "truncated": "Message truncated at 2 MiB limit.",
+    "cancelled": "Generation stopped."
+  }
+}

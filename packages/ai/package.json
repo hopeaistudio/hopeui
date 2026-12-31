@@ -1,0 +1,131 @@
+{
+  "name": "@hopeui/ai",
+  "version": "0.2.0",
+  "description": "Zero-RxJS AG-UI/SSE/WebSocket streaming runtime, sanitized Markdown, Shiki JS-engine syntax highlighting, and accessible AI conversation components for React 19.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./chat-thread": {
+      "types": "./dist/entries/chat-thread.d.ts",
+      "import": "./dist/entries/chat-thread.js"
+    },
+    "./code-block": {
+      "types": "./dist/entries/code-block.d.ts",
+      "import": "./dist/entries/code-block.js"
+    },
+    "./markdown": {
+      "types": "./dist/entries/markdown.d.ts",
+      "import": "./dist/entries/markdown.js"
+    },
+    "./math": {
+      "types": "./dist/entries/math.d.ts",
+      "import": "./dist/entries/math.js"
+    },
+    "./message-bubble": {
+      "types": "./dist/entries/message-bubble.d.ts",
+      "import": "./dist/entries/message-bubble.js"
+    },
+    "./prompt-composer": {
+      "types": "./dist/entries/prompt-composer.d.ts",
+      "import": "./dist/entries/prompt-composer.js"
+    },
+    "./runtime": {
+      "types": "./dist/entries/runtime.d.ts",
+      "import": "./dist/entries/runtime.js"
+    },
+    "./thought-chain": {
+      "types": "./dist/entries/thought-chain.d.ts",
+      "import": "./dist/entries/thought-chain.js"
+    },
+    "./transport": {
+      "types": "./dist/entries/transport.d.ts",
+      "import": "./dist/entries/transport.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hopeaistudio/hopeui.git",
+    "directory": "packages/ai"
+  },
+  "keywords": [
+    "hopeui",
+    "ai",
+    "ag-ui",
+    "sse",
+    "markdown",
+    "shiki",
+    "react",
+    "tailwindcss"
+  ],
+  "peerDependencies": {
+    "@hopeui/hooks": "^0.2.0",
+    "@hopeui/tokens": "^0.2.0",
+    "@hopeui/ui": "^0.2.0",
+    "katex": "^0.16.47",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "tailwindcss": ">=4",
+    "zod": "^4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "katex": {
+      "optional": true
+    },
+    "rehype-katex": {
+      "optional": true
+    },
+    "remark-math": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@ag-ui/core": "^1.0.9",
+    "@hopeui/core": "workspace:^",
+    "eventsource-parser": "^4.1.4",
+    "fast-json-patch": "^3.2.1",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "react-markdown": "^10.1.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.8.3",
+    "untruncate-json": "^0.0.1"
+  },
+  "devDependencies": {
+    "@hopeui/hooks": "workspace:*",
+    "@hopeui/tokens": "workspace:*",
+    "@hopeui/ui": "workspace:*",
+    "katex": "^0.16.47",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

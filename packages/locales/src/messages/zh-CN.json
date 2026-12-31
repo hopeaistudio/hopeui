@@ -1,0 +1,123 @@
+{
+  "common": {
+    "close": "关闭",
+    "cancel": "取消",
+    "confirm": "确认",
+    "loading": "加载中",
+    "noData": "暂无数据",
+    "copy": "复制",
+    "copied": "已复制",
+    "retry": "重试",
+    "clear": "清空",
+    "dismiss": "关闭"
+  },
+  "alert": {
+    "dismiss": "关闭提示"
+  },
+  "toast": {
+    "region": "通知",
+    "close": "关闭通知"
+  },
+  "progress": {
+    "label": "进度"
+  },
+  "columnChooser": {
+    "button": "列设置",
+    "hiddenCount": "（已隐藏 {count} 列）",
+    "ariaLabel": "列显示设置",
+    "heading": "显示的列",
+    "reset": "恢复默认",
+    "mobileHint": "在窄屏设备上默认隐藏次要列。"
+  },
+  "tabBar": {
+    "label": "分区标签"
+  },
+  "select": {
+    "placeholder": "请选择"
+  },
+  "breadcrumb": {
+    "label": "面包屑导航"
+  },
+  "pagination": {
+    "label": "分页导航",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {page} 页",
+    "pageOf": "第 {page} / {total} 页",
+    "pageSize": "每页条数",
+    "loadMore": "加载更多"
+  },
+  "combobox": {
+    "empty": "无匹配结果"
+  },
+  "commandPalette": {
+    "title": "命令面板",
+    "placeholder": "输入命令或搜索…",
+    "empty": "未找到匹配项"
+  },
+  "datePicker": {
+    "placeholder": "选择日期",
+    "rangePlaceholder": "选择日期范围",
+    "previousMonth": "上个月",
+    "nextMonth": "下个月"
+  },
+  "passwordInput": {
+    "show": "显示密码",
+    "hide": "隐藏密码"
+  },
+  "otpInput": {
+    "label": "验证码",
+    "digit": "第 {index} 位，共 {total} 位"
+  },
+  "numberInput": {
+    "increment": "增加",
+    "decrement": "减少"
+  },
+  "slider": {
+    "label": "滑块"
+  },
+  "themeSwitcher": {
+    "label": "主题",
+    "dark": "深色",
+    "light": "浅色",
+    "system": "跟随系统",
+    "accent": "主题色",
+    "crimson": "绯红",
+    "violet": "紫罗兰",
+    "gold": "流金",
+    "green": "翠绿",
+    "density": "界面密度",
+    "compact": "紧凑",
+    "default": "标准",
+    "comfortable": "宽松"
+  },
+  "localeSwitcher": {
+    "label": "语言"
+  },
+  "skipLink": {
+    "label": "跳至主要内容"
+  },
+  "emptyState": {
+    "title": "暂无内容"
+  },
+  "ai": {
+    "messageList": "对话记录",
+    "placeholder": "输入你的问题…",
+    "send": "发送",
+    "stop": "停止生成",
+    "regenerate": "重新生成",
+    "attach": "添加附件",
+    "thinking": "思考中…",
+    "thoughtFor": "已思考 {seconds} 秒",
+    "showReasoning": "展开思考过程",
+    "hideReasoning": "收起思考过程",
+    "copyCode": "复制代码",
+    "reconnecting": "正在重连…",
+    "interrupted": "回复已中断。",
+    "approve": "批准",
+    "reject": "拒绝",
+    "toolRunning": "正在运行 {name}…",
+    "truncated": "消息超过 2 MiB 上限已截断。",
+    "cancelled": "已停止生成。"
+  }
+}

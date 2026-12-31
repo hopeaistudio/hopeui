@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: MIT */
+/**
+ * @hopeui/ai — Tailwind CSS v4 Source Registration & Shiki Syntax Variable Bridge
+ *
+ * Import after "@hopeui/tokens/tokens.css" and "@hopeui/tokens/tailwind.css".
+ * Registers @hopeui/ai's compiled bundle for Tailwind v4 utility scanning and
+ * maps Shiki CSS variables to WCAG 2.1 AA syntax and dataviz tokens.
+ */
+
+@source './dist';
+@source not './dist/**/*.map';
+@source not './dist/**/*.d.ts';
+
+:root,
+[data-theme] {
+  --shiki-foreground: rgb(var(--color-text-primary));
+  --shiki-background: rgb(var(--color-code-bg));
+  --shiki-token-keyword: rgb(var(--color-syntax-keyword));
+  --shiki-token-string: rgb(var(--color-syntax-string));
+  --shiki-token-comment: rgb(var(--color-syntax-comment));
+  --shiki-token-function: rgb(var(--color-syntax-function));
+  --shiki-token-constant: rgb(var(--color-syntax-constant));
+  --shiki-token-changed: rgb(var(--color-syntax-constant));
+  --shiki-token-parameter: rgb(var(--color-syntax-parameter));
+  --shiki-token-punctuation: rgb(var(--color-syntax-punctuation));
+  --shiki-token-string-expression: rgb(var(--color-syntax-string-expression));
+  --shiki-token-link: rgb(var(--color-syntax-link));
+  --shiki-token-inserted: rgb(var(--color-syntax-inserted));
+  --shiki-token-deleted: rgb(var(--color-syntax-deleted));
+
+  /* Terminal ANSI 16-color palette mapped to semantic and dataviz tokens */
+  --shiki-ansi-black: rgb(var(--color-surface-800));
+  --shiki-ansi-red: rgb(var(--color-danger-text));
+  --shiki-ansi-green: rgb(var(--color-success-text));
+  --shiki-ansi-yellow: rgb(var(--color-warn-text));
+  --shiki-ansi-blue: rgb(var(--color-dataviz-1));
+  --shiki-ansi-magenta: rgb(var(--color-dataviz-5));
+  --shiki-ansi-cyan: rgb(var(--color-dataviz-3));
+  --shiki-ansi-white: rgb(var(--color-text-secondary));
+  --shiki-ansi-bright-black: rgb(var(--color-syntax-comment));
+  --shiki-ansi-bright-red: rgb(var(--color-syntax-deleted));
+  --shiki-ansi-bright-green: rgb(var(--color-syntax-inserted));
+  --shiki-ansi-bright-yellow: rgb(var(--color-dataviz-6));
+  --shiki-ansi-bright-blue: rgb(var(--color-syntax-function));
+  --shiki-ansi-bright-magenta: rgb(var(--color-syntax-keyword));
+  --shiki-ansi-bright-cyan: rgb(var(--color-syntax-string-expression));
+  --shiki-ansi-bright-white: rgb(var(--color-text-primary));
+}

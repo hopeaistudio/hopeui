@@ -1,0 +1,449 @@
+/* SPDX-License-Identifier: MIT */
+/**
+ * @hopeui/tokens — Design Tokens
+ *
+ * 2x4 Theme Matrix: data-theme="dark|light" x data-accent="crimson|violet|gold|green"
+ * Color tokens are stored as space-separated RGB triplets for use with
+ * rgb(var(--token)) or rgb(var(--token) / alpha).
+ */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Font sizes */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Border radius scale (prefixed to avoid self-referencing Tailwind @theme variables) */
+  --token-radius-sm: 6px;
+  --token-radius-md: 10px;
+  --token-radius-lg: 14px;
+
+  /* Reference breakpoints */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  /* Motion (overridden to near-zero under prefers-reduced-motion) */
+  --token-duration-fast: 120ms;
+  --token-duration-normal: 200ms;
+  --token-duration-slow: 320ms;
+  --token-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --token-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --token-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  /* Stacking order (popover sits above modal so menus inside dialogs stay visible) */
+  --token-z-base: 0;
+  --token-z-raised: 10;
+  --token-z-sticky: 20;
+  --token-z-overlay: 40;
+  --token-z-modal: 50;
+  --token-z-popover: 60;
+  --token-z-toast: 70;
+  --token-z-tooltip: 80;
+  --token-z-skiplink: 90;
+
+  /* Density: default tier (matches the v0.1.0 control and table metrics) */
+  --token-control-h-sm: 32px;
+  --token-control-h-md: 36px;
+  --token-control-h-lg: 40px;
+  --token-cell-px: 16px;
+  --token-cell-py: 10px;
+  --token-panel-p: 16px;
+}
+
+/* ==========================================================================
+   Density Axis: data-density="compact|default|comfortable" (any subtree)
+   ========================================================================== */
+
+[data-density='compact'] {
+  --token-control-h-sm: 28px;
+  --token-control-h-md: 32px;
+  --token-control-h-lg: 36px;
+  --token-cell-px: 12px;
+  --token-cell-py: 6px;
+  --token-panel-p: 12px;
+}
+
+[data-density='default'] {
+  --token-control-h-sm: 32px;
+  --token-control-h-md: 36px;
+  --token-control-h-lg: 40px;
+  --token-cell-px: 16px;
+  --token-cell-py: 10px;
+  --token-panel-p: 16px;
+}
+
+[data-density='comfortable'] {
+  --token-control-h-sm: 36px;
+  --token-control-h-md: 40px;
+  --token-control-h-lg: 44px;
+  --token-cell-px: 20px;
+  --token-cell-py: 14px;
+  --token-panel-p: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --token-duration-fast: 0.01ms;
+    --token-duration-normal: 0.01ms;
+    --token-duration-slow: 0.01ms;
+  }
+}
+
+/* ==========================================================================
+   Mode Axis: Dark
+   ========================================================================== */
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Navigation and panel surfaces */
+  --color-nav: 30 30 46;
+  --color-nav-hover: 40 40 64;
+  --color-nav-active: 46 46 72;
+  --color-border: 42 42 69;
+  --color-panel-bg: 42 42 62;
+  --color-panel-bg-subtle: 50 50 72;
+
+  /* Form field surfaces */
+  --color-input-bg: 53 53 80;
+  --color-input-bg-focus: 61 61 92;
+
+  /* Text hierarchy (WCAG 2.1 AA >= 4.5:1 on all dark surfaces) */
+  --color-text-primary: 232 230 227;
+  --color-text-secondary: 180 176 169;
+  --color-text-muted: 164 160 152;
+
+  /* Neutral surface scale */
+  --color-surface: 26 26 46;
+  --color-surface-50: 245 245 247;
+  --color-surface-100: 232 232 237;
+  --color-surface-200: 212 212 220;
+  --color-surface-300: 181 181 194;
+  --color-surface-400: 144 144 162;
+  --color-surface-500: 115 115 135;
+  --color-surface-600: 98 98 111;
+  --color-surface-700: 82 82 92;
+  --color-surface-800: 45 45 61;
+  --color-surface-850: 37 37 56;
+  --color-surface-900: 26 26 46;
+  --color-surface-950: 18 18 32;
+
+  /* Semantic status colors */
+  --color-success: 34 197 94;
+  --color-success-50: 240 253 244;
+  --color-success-100: 220 252 231;
+  --color-success-200: 187 247 208;
+  --color-success-300: 134 239 172;
+  --color-success-400: 74 222 128;
+  --color-success-500: 34 197 94;
+  --color-success-600: 22 163 74;
+  --color-success-700: 21 128 61;
+  --color-danger: 248 113 113;
+  --color-warn: 250 204 21;
+
+  /* WCAG 2.1 AA semantic text colors */
+  --color-success-text: 34 197 94;
+  --color-danger-text: 252 138 138;
+  --color-warn-text: 250 204 21;
+  /* Elevation shadows */
+  --token-shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --token-shadow-overlay: 0 8px 24px -4px rgb(0 0 0 / 0.55), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --token-shadow-modal: 0 24px 48px -12px rgb(0 0 0 / 0.65);
+  --token-shadow-toast: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+
+  /* Data visualization palette (non-text UI >= 3.0:1 on surface, panel, panel-subtle) */
+  --color-dataviz-1: 96 165 250;
+  --color-dataviz-2: 251 146 60;
+  --color-dataviz-3: 45 212 191;
+  --color-dataviz-4: 244 114 182;
+  --color-dataviz-5: 167 139 250;
+  --color-dataviz-6: 250 204 21;
+  --color-dataviz-7: 163 230 53;
+  --color-dataviz-8: 203 213 225;
+
+  /* AI surfaces and code blocks */
+  --color-ai-reasoning: 180 169 214;
+  --color-ai-tool: 56 189 248;
+  --color-code-bg: 18 18 32;
+
+  /* Syntax highlighting (text >= 4.5:1 on --color-code-bg) */
+  --color-syntax-keyword: 199 146 234;
+  --color-syntax-string: 165 214 167;
+  --color-syntax-comment: 138 143 168;
+  --color-syntax-function: 130 170 255;
+  --color-syntax-constant: 247 140 108;
+  --color-syntax-parameter: 232 193 122;
+  --color-syntax-punctuation: 166 172 205;
+  --color-syntax-string-expression: 127 219 202;
+  --color-syntax-link: 125 207 255;
+  --color-syntax-inserted: 126 231 135;
+  --color-syntax-deleted: 255 142 142;
+}
+
+/* ==========================================================================
+   Mode Axis: Light
+   ========================================================================== */
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Navigation and panel surfaces */
+  --color-nav: 255 255 255;
+  --color-nav-hover: 247 248 250;
+  --color-nav-active: 240 241 243;
+  --color-border: 229 231 235;
+  --color-panel-bg: 255 255 255;
+  --color-panel-bg-subtle: 247 248 250;
+
+  /* Form field surfaces */
+  --color-input-bg: 255 255 255;
+  --color-input-bg-focus: 247 248 250;
+
+  /* Text hierarchy (WCAG 2.1 AA >= 4.5:1 on all light surfaces) */
+  --color-text-primary: 29 29 31;
+  --color-text-secondary: 107 114 128;
+  --color-text-muted: 105 112 126;
+
+  /* Neutral surface scale (inverted for light mode) */
+  --color-surface: 247 248 250;
+  --color-surface-50: 17 24 39;
+  --color-surface-100: 29 29 31;
+  --color-surface-200: 31 41 55;
+  --color-surface-300: 55 65 81;
+  --color-surface-400: 75 85 99;
+  --color-surface-500: 107 114 128;
+  --color-surface-600: 156 163 175;
+  --color-surface-700: 209 213 219;
+  --color-surface-800: 243 244 246;
+  --color-surface-850: 247 248 250;
+  --color-surface-900: 249 250 251;
+  --color-surface-950: 255 255 255;
+
+  /* Semantic status colors */
+  --color-success: 22 163 74;
+  --color-success-50: 240 253 244;
+  --color-success-100: 220 252 231;
+  --color-success-200: 187 247 208;
+  --color-success-300: 134 239 172;
+  --color-success-400: 34 197 94;
+  --color-success-500: 22 163 74;
+  --color-success-600: 21 128 61;
+  --color-success-700: 22 101 52;
+  --color-danger: 220 38 38;
+  --color-warn: 202 138 4;
+
+  /* WCAG 2.1 AA semantic text colors */
+  --color-success-text: 18 118 55;
+  --color-danger-text: 205 28 28;
+  --color-warn-text: 146 96 3;
+  /* Elevation shadows */
+  --token-shadow-raised: 0 1px 2px 0 rgb(15 23 42 / 0.06), 0 1px 3px 0 rgb(15 23 42 / 0.1);
+  --token-shadow-overlay: 0 8px 24px -4px rgb(15 23 42 / 0.12), 0 2px 6px -2px rgb(15 23 42 / 0.08);
+  --token-shadow-modal: 0 24px 48px -12px rgb(15 23 42 / 0.25);
+  --token-shadow-toast: 0 12px 32px -8px rgb(15 23 42 / 0.18);
+
+  /* Data visualization palette (non-text UI >= 3.0:1 on surface, panel, panel-subtle) */
+  --color-dataviz-1: 37 99 235;
+  --color-dataviz-2: 234 88 12;
+  --color-dataviz-3: 13 148 136;
+  --color-dataviz-4: 219 39 119;
+  --color-dataviz-5: 124 58 237;
+  --color-dataviz-6: 161 98 7;
+  --color-dataviz-7: 77 124 15;
+  --color-dataviz-8: 107 114 128;
+
+  /* AI surfaces and code blocks */
+  --color-ai-reasoning: 91 84 112;
+  --color-ai-tool: 3 105 161;
+  --color-code-bg: 243 244 246;
+
+  /* Syntax highlighting (text >= 4.5:1 on --color-code-bg) */
+  --color-syntax-keyword: 136 57 239;
+  --color-syntax-string: 46 125 50;
+  --color-syntax-comment: 105 112 126;
+  --color-syntax-function: 29 78 216;
+  --color-syntax-constant: 180 83 9;
+  --color-syntax-parameter: 154 52 18;
+  --color-syntax-punctuation: 75 85 99;
+  --color-syntax-string-expression: 15 118 110;
+  --color-syntax-link: 3 105 161;
+  --color-syntax-inserted: 22 101 52;
+  --color-syntax-deleted: 185 28 28;
+}
+
+/* ==========================================================================
+   Accent Axis: Crimson
+   ========================================================================== */
+
+[data-theme='dark'][data-accent='crimson'] {
+  --color-accent: 224 92 110;
+  --color-accent-hover: 235 118 133;
+  --color-accent-muted: 196 82 98;
+  --color-on-accent: 18 18 32;
+  --color-accent-text: 244 132 147;
+  --color-accent-50: 254 242 242;
+  --color-accent-100: 253 226 230;
+  --color-accent-200: 250 195 203;
+  --color-accent-300: 240 140 154;
+  --color-accent-400: 224 92 110;
+  --color-accent-500: 200 16 46;
+  --color-accent-600: 155 10 30;
+  --color-accent-700: 127 8 24;
+  --color-accent-800: 104 6 20;
+  --color-accent-900: 82 5 17;
+}
+
+[data-theme='light'][data-accent='crimson'] {
+  --color-accent: 200 16 46;
+  --color-accent-hover: 155 10 30;
+  --color-accent-muted: 214 60 84;
+  --color-on-accent: 255 255 255;
+  --color-accent-text: 200 16 46;
+  --color-accent-50: 254 242 242;
+  --color-accent-100: 253 234 237;
+  --color-accent-200: 251 205 212;
+  --color-accent-300: 247 160 173;
+  --color-accent-400: 224 92 110;
+  --color-accent-500: 200 16 46;
+  --color-accent-600: 155 10 30;
+  --color-accent-700: 127 8 24;
+  --color-accent-800: 104 6 20;
+  --color-accent-900: 82 5 17;
+}
+
+/* ==========================================================================
+   Accent Axis: Violet
+   ========================================================================== */
+
+[data-theme='dark'][data-accent='violet'] {
+  --color-accent: 129 140 248;
+  --color-accent-hover: 165 180 252;
+  --color-accent-muted: 112 122 220;
+  --color-on-accent: 18 18 32;
+  --color-accent-text: 165 180 252;
+  --color-accent-50: 238 242 255;
+  --color-accent-100: 224 231 255;
+  --color-accent-200: 199 210 254;
+  --color-accent-300: 165 180 252;
+  --color-accent-400: 129 140 248;
+  --color-accent-500: 99 102 241;
+  --color-accent-600: 79 70 229;
+  --color-accent-700: 67 56 202;
+  --color-accent-800: 55 48 163;
+  --color-accent-900: 49 46 129;
+}
+
+[data-theme='light'][data-accent='violet'] {
+  --color-accent: 79 70 229;
+  --color-accent-hover: 67 56 202;
+  --color-accent-muted: 99 102 241;
+  --color-on-accent: 255 255 255;
+  --color-accent-text: 79 70 229;
+  --color-accent-50: 238 242 255;
+  --color-accent-100: 224 231 255;
+  --color-accent-200: 199 210 254;
+  --color-accent-300: 165 180 252;
+  --color-accent-400: 129 140 248;
+  --color-accent-500: 99 102 241;
+  --color-accent-600: 79 70 229;
+  --color-accent-700: 67 56 202;
+  --color-accent-800: 55 48 163;
+  --color-accent-900: 49 46 129;
+}
+
+/* ==========================================================================
+   Accent Axis: Gold
+   ========================================================================== */
+
+[data-theme='dark'][data-accent='gold'] {
+  --color-accent: 212 165 116;
+  --color-accent-hover: 224 182 138;
+  --color-accent-muted: 184 144 106;
+  --color-on-accent: 18 18 32;
+  --color-accent-text: 212 165 116;
+  --color-accent-50: 253 246 238;
+  --color-accent-100: 249 232 208;
+  --color-accent-200: 242 207 160;
+  --color-accent-300: 232 176 106;
+  --color-accent-400: 212 165 116;
+  --color-accent-500: 196 138 74;
+  --color-accent-600: 166 110 56;
+  --color-accent-700: 138 85 48;
+  --color-accent-800: 114 70 44;
+  --color-accent-900: 95 59 40;
+}
+
+[data-theme='light'][data-accent='gold'] {
+  --color-accent: 158 104 18;
+  --color-accent-hover: 134 86 12;
+  --color-accent-muted: 196 138 74;
+  --color-on-accent: 255 255 255;
+  --color-accent-text: 146 96 16;
+  --color-accent-50: 253 246 238;
+  --color-accent-100: 249 232 208;
+  --color-accent-200: 242 207 160;
+  --color-accent-300: 232 176 106;
+  --color-accent-400: 212 165 116;
+  --color-accent-500: 201 138 43;
+  --color-accent-600: 166 110 56;
+  --color-accent-700: 138 85 48;
+  --color-accent-800: 114 70 44;
+  --color-accent-900: 95 59 40;
+}
+
+/* ==========================================================================
+   Accent Axis: Green
+   ========================================================================== */
+
+[data-theme='dark'][data-accent='green'] {
+  --color-accent: 79 179 164;
+  --color-accent-hover: 110 214 197;
+  --color-accent-muted: 66 156 143;
+  --color-on-accent: 18 18 32;
+  --color-accent-text: 79 179 164;
+  --color-accent-50: 240 253 250;
+  --color-accent-100: 209 245 238;
+  --color-accent-200: 167 235 222;
+  --color-accent-300: 110 214 197;
+  --color-accent-400: 79 179 164;
+  --color-accent-500: 45 141 128;
+  --color-accent-600: 36 120 109;
+  --color-accent-700: 29 98 89;
+  --color-accent-800: 24 78 72;
+  --color-accent-900: 19 62 57;
+}
+
+[data-theme='light'][data-accent='green'] {
+  --color-accent: 38 128 116;
+  --color-accent-hover: 36 120 109;
+  --color-accent-muted: 58 158 144;
+  --color-on-accent: 255 255 255;
+  --color-accent-text: 32 115 104;
+  --color-accent-50: 240 253 250;
+  --color-accent-100: 209 245 238;
+  --color-accent-200: 167 235 222;
+  --color-accent-300: 110 214 197;
+  --color-accent-400: 79 179 164;
+  --color-accent-500: 45 141 128;
+  --color-accent-600: 36 120 109;
+  --color-accent-700: 29 98 89;
+  --color-accent-800: 24 78 72;
+  --color-accent-900: 19 62 57;
+}
