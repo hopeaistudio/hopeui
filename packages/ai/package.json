@@ -1,0 +1,220 @@
+{
+  "name": "@hopeui/ai",
+  "version": "0.3.0",
+  "description": "Zero-RxJS AG-UI/SSE/WebSocket streaming runtime, sanitized Markdown, Shiki JS-engine syntax highlighting, and accessible AI conversation components for React 19.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./adapters/openai": {
+      "types": "./dist/entries/adapters/openai.d.ts",
+      "import": "./dist/entries/adapters/openai.js"
+    },
+    "./adapters/vercel": {
+      "types": "./dist/entries/adapters/vercel.d.ts",
+      "import": "./dist/entries/adapters/vercel.js"
+    },
+    "./ag-ui-client": {
+      "types": "./dist/entries/ag-ui-client.d.ts",
+      "import": "./dist/entries/ag-ui-client.js"
+    },
+    "./agent-plan-cards": {
+      "types": "./dist/entries/agent-plan-cards.d.ts",
+      "import": "./dist/entries/agent-plan-cards.js"
+    },
+    "./artifact-pane": {
+      "types": "./dist/entries/artifact-pane.d.ts",
+      "import": "./dist/entries/artifact-pane.js"
+    },
+    "./chat-thread": {
+      "types": "./dist/entries/chat-thread.d.ts",
+      "import": "./dist/entries/chat-thread.js"
+    },
+    "./citation-list": {
+      "types": "./dist/entries/citation-list.d.ts",
+      "import": "./dist/entries/citation-list.js"
+    },
+    "./code-block": {
+      "types": "./dist/entries/code-block.d.ts",
+      "import": "./dist/entries/code-block.js"
+    },
+    "./copilot-drawer": {
+      "types": "./dist/entries/copilot-drawer.d.ts",
+      "import": "./dist/entries/copilot-drawer.js"
+    },
+    "./execution-timeline": {
+      "types": "./dist/entries/execution-timeline.d.ts",
+      "import": "./dist/entries/execution-timeline.js"
+    },
+    "./feedback-bar": {
+      "types": "./dist/entries/feedback-bar.d.ts",
+      "import": "./dist/entries/feedback-bar.js"
+    },
+    "./markdown": {
+      "types": "./dist/entries/markdown.d.ts",
+      "import": "./dist/entries/markdown.js"
+    },
+    "./math": {
+      "types": "./dist/entries/math.d.ts",
+      "import": "./dist/entries/math.js"
+    },
+    "./mcp-apps": {
+      "types": "./dist/entries/mcp-apps.d.ts",
+      "import": "./dist/entries/mcp-apps.js"
+    },
+    "./mcp-frame": {
+      "types": "./dist/entries/mcp-frame.d.ts",
+      "import": "./dist/entries/mcp-frame.js"
+    },
+    "./mcp-widget": {
+      "types": "./dist/entries/mcp-widget.d.ts",
+      "import": "./dist/entries/mcp-widget.js"
+    },
+    "./mermaid": {
+      "types": "./dist/entries/mermaid.d.ts",
+      "import": "./dist/entries/mermaid.js"
+    },
+    "./message-bubble": {
+      "types": "./dist/entries/message-bubble.d.ts",
+      "import": "./dist/entries/message-bubble.js"
+    },
+    "./message-outline-rail": {
+      "types": "./dist/entries/message-outline-rail.d.ts",
+      "import": "./dist/entries/message-outline-rail.js"
+    },
+    "./prompt-composer": {
+      "types": "./dist/entries/prompt-composer.d.ts",
+      "import": "./dist/entries/prompt-composer.js"
+    },
+    "./runtime": {
+      "types": "./dist/entries/runtime.d.ts",
+      "import": "./dist/entries/runtime.js"
+    },
+    "./thought-chain": {
+      "types": "./dist/entries/thought-chain.d.ts",
+      "import": "./dist/entries/thought-chain.js"
+    },
+    "./thread-list": {
+      "types": "./dist/entries/thread-list.d.ts",
+      "import": "./dist/entries/thread-list.js"
+    },
+    "./token-usage-meter": {
+      "types": "./dist/entries/token-usage-meter.d.ts",
+      "import": "./dist/entries/token-usage-meter.js"
+    },
+    "./tool-call-card": {
+      "types": "./dist/entries/tool-call-card.d.ts",
+      "import": "./dist/entries/tool-call-card.js"
+    },
+    "./transport": {
+      "types": "./dist/entries/transport.d.ts",
+      "import": "./dist/entries/transport.js"
+    },
+    "./welcome-prompts": {
+      "types": "./dist/entries/welcome-prompts.d.ts",
+      "import": "./dist/entries/welcome-prompts.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hopeaistudio/hopeui.git",
+    "directory": "packages/ai"
+  },
+  "keywords": [
+    "hopeui",
+    "ai",
+    "ag-ui",
+    "sse",
+    "markdown",
+    "shiki",
+    "react",
+    "tailwindcss"
+  ],
+  "peerDependencies": {
+    "@ag-ui/client": "^1.0.9",
+    "@hopeui/hooks": "^0.3.0",
+    "@hopeui/tokens": "^0.3.0",
+    "@hopeui/ui": "^0.3.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "katex": "^0.16.47",
+    "mermaid": "^13.0.0",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "tailwindcss": ">=4",
+    "zod": "^4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "@ag-ui/client": {
+      "optional": true
+    },
+    "@modelcontextprotocol/ext-apps": {
+      "optional": true
+    },
+    "katex": {
+      "optional": true
+    },
+    "mermaid": {
+      "optional": true
+    },
+    "rehype-katex": {
+      "optional": true
+    },
+    "remark-math": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@ag-ui/core": "^1.0.9",
+    "@hopeui/core": "workspace:^",
+    "eventsource-parser": "^4.1.4",
+    "fast-json-patch": "^3.2.1",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "react-markdown": "^10.1.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.8.3",
+    "untruncate-json": "^0.0.1"
+  },
+  "devDependencies": {
+    "@ag-ui/client": "^1.0.9",
+    "@hopeui/hooks": "workspace:*",
+    "@hopeui/tokens": "workspace:*",
+    "@hopeui/ui": "workspace:*",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/core": "^2.6.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "katex": "^0.16.47",
+    "mermaid": "^13.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

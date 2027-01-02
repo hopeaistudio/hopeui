@@ -1,0 +1,58 @@
+{
+  "name": "@hopeui/tokens",
+  "version": "0.3.0",
+  "description": "Accessible 2x4 design tokens, Tailwind CSS v4 semantic bridge, and framework-free theme utilities.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./accent": {
+      "types": "./dist/entries/accent.d.ts",
+      "import": "./dist/entries/accent.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./legacy-aliases.css": "./dist/legacy-aliases.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hopeaistudio/hopeui.git",
+    "directory": "packages/tokens"
+  },
+  "keywords": [
+    "design-tokens",
+    "tailwind",
+    "tailwindcss",
+    "css-variables",
+    "theme",
+    "wcag",
+    "a11y"
+  ],
+  "dependencies": {
+    "@hopeui/core": "workspace:^"
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/copy-css.mjs",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}

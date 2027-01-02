@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: MIT */
+/**
+ * @hopeui/tokens — Tailwind CSS v4 Semantic Theme Bridge
+ *
+ * Consumer stylesheets must import "tailwindcss" and "@hopeui/tokens/tokens.css"
+ * before importing this file. Every declaration uses distinct left/right names
+ * so @theme inline resolves dynamically at runtime without self-referencing.
+ */
+
+@theme inline {
+  --color-canvas: rgb(var(--color-surface));
+  --color-panel: rgb(var(--color-panel-bg));
+  --color-panel-2: rgb(var(--color-panel-bg-subtle));
+  --color-line: rgb(var(--color-border));
+  --color-fg: rgb(var(--color-text-primary));
+  --color-fg-muted: rgb(var(--color-text-secondary));
+  --color-fg-faint: rgb(var(--color-text-muted));
+  --color-field: rgb(var(--color-input-bg));
+  --color-field-focus: rgb(var(--color-input-bg-focus));
+  --color-primary: rgb(var(--color-accent));
+  --color-primary-hover: rgb(var(--color-accent-hover));
+  --color-on-primary: rgb(var(--color-on-accent));
+  --color-primary-text: rgb(var(--color-accent-text));
+  --color-ok: rgb(var(--color-success-text));
+  --color-destructive: rgb(var(--color-danger-text));
+  --color-warning: rgb(var(--color-warn-text));
+  --radius-sm: var(--token-radius-sm);
+  --radius-md: var(--token-radius-md);
+  --radius-lg: var(--token-radius-lg);
+  --shadow-raised: var(--token-shadow-raised);
+  --shadow-overlay: var(--token-shadow-overlay);
+  --shadow-modal: var(--token-shadow-modal);
+  --shadow-toast: var(--token-shadow-toast);
+  --ease-standard: var(--token-ease-standard);
+  --ease-enter: var(--token-ease-enter);
+  --ease-exit: var(--token-ease-exit);
+  --spacing-control-sm: var(--token-control-h-sm);
+  --spacing-control-md: var(--token-control-h-md);
+  --spacing-control-lg: var(--token-control-h-lg);
+  --spacing-cell-x: var(--token-cell-px);
+  --spacing-cell-y: var(--token-cell-py);
+  --spacing-panel: var(--token-panel-p);
+  --color-chart-1: rgb(var(--color-dataviz-1));
+  --color-chart-2: rgb(var(--color-dataviz-2));
+  --color-chart-3: rgb(var(--color-dataviz-3));
+  --color-chart-4: rgb(var(--color-dataviz-4));
+  --color-chart-5: rgb(var(--color-dataviz-5));
+  --color-chart-6: rgb(var(--color-dataviz-6));
+  --color-chart-7: rgb(var(--color-dataviz-7));
+  --color-chart-8: rgb(var(--color-dataviz-8));
+  --color-reasoning: rgb(var(--color-ai-reasoning));
+  --color-tool: rgb(var(--color-ai-tool));
+  --color-code: rgb(var(--color-code-bg));
+}

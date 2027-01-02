@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT */
+/**
+ * @hopeui/shell — Tailwind CSS v4 Source Registration
+ *
+ * Import after "@hopeui/tokens/tokens.css", "@hopeui/tokens/tailwind.css",
+ * and "@hopeui/ui/styles.css" so Tailwind CSS v4 discovers all utility classes
+ * used across @hopeui/shell components.
+ */
+
+@source './dist';
+@source not './dist/**/*.map';
+@source not './dist/**/*.d.ts';

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "inputs": ["src/**", "styles.css", "scripts/**", "tsdown.config.ts", "package.json"]
+    },
+    "@hopeui/docs#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["build/**", ".source/**", ".react-router/**"],
+      "inputs": [
+        "app/**",
+        "content/**",
+        "source.config.ts",
+        "react-router.config.ts",
+        "vite.config.ts",
+        "tsconfig.json",
+        "package.json"
+      ]
+    },
+    "typecheck": { "dependsOn": ["^build"], "outputs": [] },
+    "test": { "dependsOn": ["^build"], "outputs": [] },
+    "test:coverage": { "dependsOn": ["^build"], "outputs": ["coverage/**"] }
+  }
+}

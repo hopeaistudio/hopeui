@@ -1,0 +1,53 @@
+---
+title: Design Tokens & Contrast Workbench
+description: Explore the 2x4 WCAG 2.1 AA theme matrix, 3 density tiers, and generate contrast-verified custom brand accents live.
+---
+
+`@hopeui/tokens` ships a framework-free CSS custom property matrix spanning **2 color schemes** (`dark`, `light`), **4 built-in accent presets** (`crimson`, `violet`, `gold`, `green`), and **3 density tiers** (`compact`, `default`, `comfortable`). Every semantic surface/text pair meets WCAG 2.1 AA (`>= 4.5:1` for normal text and `>= 3.0:1` for non-text UI components).
+
+## Interactive Contrast Workbench
+
+Use the live workbench below to switch the active documentation theme in real time or generate a WCAG 2.1 AA compliant custom accent from any HEX or RGB brand color.
+
+<ContrastWorkbench />
+
+## Runtime Theme API
+
+```ts
+import { initTheme, setThemeMode, setAccent, setDensity } from '@hopeui/tokens';
+
+// Restore persisted preferences or apply defaultTheme (pass defaultTheme: 'system' to follow prefers-color-scheme)
+initTheme({ defaultTheme: 'dark', defaultAccent: 'crimson' });
+
+setThemeMode('light');
+setAccent('violet');
+setDensity('compact');
+```
+
+All mutations update `data-theme`, `data-accent`, and `data-density` on `document.documentElement`, persist safely to `localStorage`, and dispatch a `hopeui:theme-change` `CustomEvent` on `window`.
+
+## Custom Brand Accent Generator
+
+Import `@hopeui/tokens/accent` to generate a full 50-900 tonal scale plus contrast-verified dark and light semantic tokens from any brand color:
+
+```ts
+import { registerAccent, setAccent } from '@hopeui/tokens';
+import { accentThemeToCss, createAccentTheme, validateContrast } from '@hopeui/tokens/accent';
+
+const brand = createAccentTheme('#2563EB', { id: 'brand-cobalt' });
+const unregister = registerAccent(brand);
+setAccent(brand.id);
+
+// Inspect contrast explicitly
+const check = validateContrast(brand.dark.onAccent, brand.dark.accent, 'text');
+console.log(check.ratio, check.pass);
+
+// Or inline static CSS for SSR/SSG
+const css = accentThemeToCss(brand);
+```
+
+When `{ strict: true }` (or `'dark'` / `'light'`) is passed, `createAccentTheme` throws a `HopeUIError` with code `HUI-TOK-ACCENT-001` whenever the raw input would require OKLCH lightness adjustment to reach WCAG 2.1 AA. Invalid or reserved accent identifiers throw `HUI-TOK-ACCENT-002`.
+
+## Tailwind CSS v4 & Fumadocs Bridge
+
+`@hopeui/tokens/tailwind.css` maps every semantic variable inside `@theme inline` so utilities such as `bg-canvas`, `bg-panel`, `text-fg`, `border-line`, `bg-primary`, and `text-on-primary` resolve dynamically at runtime. When integrating with Fumadocs UI, import `fumadocs-ui/css/neutral.css` before `fumadocs-ui/css/preset.css` and remap `--color-fd-*` variables to `@hopeui/tokens` `rgb(var(--color-*))` values so documentation chrome and HopeUI components stay unified across all 8 themes.

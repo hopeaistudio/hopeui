@@ -1,0 +1,110 @@
+{
+  "name": "@hopeui/shell",
+  "version": "0.3.0",
+  "description": "Enterprise application shells, virtualized ProTable, React Hook Form + Zod v4 form system, security interaction patterns, and marketing/docs blocks for React 19.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./docs": {
+      "types": "./dist/entries/docs.d.ts",
+      "import": "./dist/entries/docs.js"
+    },
+    "./form": {
+      "types": "./dist/entries/form.d.ts",
+      "import": "./dist/entries/form.js"
+    },
+    "./marketing": {
+      "types": "./dist/entries/marketing.d.ts",
+      "import": "./dist/entries/marketing.js"
+    },
+    "./security": {
+      "types": "./dist/entries/security.d.ts",
+      "import": "./dist/entries/security.js"
+    },
+    "./table": {
+      "types": "./dist/entries/table.d.ts",
+      "import": "./dist/entries/table.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hopeaistudio/hopeui.git",
+    "directory": "packages/shell"
+  },
+  "keywords": [
+    "hopeui",
+    "shell",
+    "pro-table",
+    "forms",
+    "security",
+    "marketing",
+    "docs",
+    "react",
+    "tailwindcss"
+  ],
+  "peerDependencies": {
+    "@hookform/resolvers": "^7.1.0",
+    "@hopeui/hooks": "^0.3.0",
+    "@hopeui/tokens": "^0.3.0",
+    "@hopeui/ui": "^0.3.0",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "react-hook-form": "^7.94.0",
+    "tailwindcss": ">=4",
+    "zod": "^4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "@hookform/resolvers": {
+      "optional": true
+    },
+    "react-hook-form": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@hopeui/core": "workspace:^",
+    "@tanstack/react-table": "^9.3.8",
+    "@tanstack/virtual-core": "^3.22.5",
+    "lucide-react": "^1.38.0",
+    "react-resizable-panels": "^4.28.2"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^7.1.0",
+    "@hopeui/hooks": "workspace:*",
+    "@hopeui/locales": "workspace:*",
+    "@hopeui/tokens": "workspace:*",
+    "@hopeui/ui": "workspace:*",
+    "react-hook-form": "^7.94.0",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  }
+}
