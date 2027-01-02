@@ -1,0 +1,41 @@
+---
+title: AI & MCP Apps
+description: Zero-RxJS 31-event AG-UI streaming runtime, multi-protocol adapters, sanitized Markdown/Mermaid/CodeBlock, and MCP Apps 2026-01-26 sandbox host.
+---
+
+`@hopeui/ai` provides a zero-RxJS, rAF-coalesced streaming runtime implementing all **31 AG-UI protocol events**, **18 accessible AI conversation components**, multi-protocol stream adapters, a zero-raw-HTML Mermaid SVG pipeline, and a sandboxed MCP Apps (`2026-01-26`) host.
+
+## Live AI & MCP Apps Showcase
+
+Test `WelcomePrompts`, `ChatThread`, `ToolCallCard`, `AgentPlanCards`, `TokenUsageMeter`, `StreamingMarkdown`, `FeedbackBar`, `CitationList`, Shiki `CodeBlock` (isolated inside `.not-fumadocs-codeblock`), and the sandboxed `McpAppFrame` theme bridge below:
+
+<AiShowcase />
+
+## Multi-Protocol Streaming Adapters
+
+All transports output a standard `AsyncIterable<AgUiEvent>` that plugs directly into `withResilience()` and `createAiThreadStore()`:
+
+- **AG-UI HTTP / POST SSE / WebSocket** (`@hopeui/ai/transport`): `createAgUiHttpTransport`, `createPostSseTransport`, `createWebSocketTransport`, and 8-state `withResilience`.
+- **OpenAI Responses API** (`@hopeui/ai/adapters/openai`): `createOpenAiResponsesTransport` maps `response.output_text.*`, `response.reasoning_*`, `response.function_call_arguments.*`, annotations, and usage without extra runtime dependencies (malformed payloads throw `HUI-AI-ADAPTER-001`).
+- **Vercel AI SDK Streams** (`@hopeui/ai/adapters/vercel`): `createVercelAiStreamTransport` auto-detects UI Message Stream v1 SSE (`x-vercel-ai-ui-message-stream: v1`) and legacy Data Stream (`0:` / `f:` / `2:` / `8:` / `g:` / `b:` / `c:` / `9:` / `a:` / `h:` / `i:` / `j:` / `k:` / `e:` / `d:` / `3:`) framing.
+- **Official AG-UI Client Bridge** (`@hopeui/ai/ag-ui-client`): optional duck-typed `loadAgUiClient()` and `fromAgUiAgent(agent)` keeping `rxjs` strictly out of required dependencies.
+
+## Sanitized Markdown, Math & Mermaid (`./mermaid`)
+
+`StreamingMarkdown` always runs `rehype-sanitize` strictly before optional KaTeX (`@hopeui/ai/math`) and renders pure React elements with zero `dangerouslySetInnerHTML`.
+
+For diagrams, `@hopeui/ai/mermaid` loads `mermaid` lazily with `securityLevel: 'strict'` and `htmlLabels: false`, then passes the SVG output through `parseSvgToReactElement()` using browser `DOMParser('image/svg+xml')` and a 24-tag geometric/text allowlist:
+
+```ts
+import { loadMermaidRenderer } from '@hopeui/ai/mermaid';
+
+const mermaidRenderer = await loadMermaidRenderer();
+```
+
+Executable tags (`<script>`, `<foreignObject>`, `<iframe>`, `on*` attributes, `javascript:` / `data:` URLs) are stripped and reported via `HUI-AI-XSS-001`, while render errors raise `HUI-AI-MERMAID-001` and gracefully fall back to `<CodeBlock language="mermaid">`.
+
+## MCP Apps `2026-01-26` Sandbox Host (`./mcp-frame`)
+
+`<McpAppFrame>` enforces `sandbox="allow-scripts allow-forms"` (rejecting `allow-same-origin` + `allow-scripts` or top-navigation flags with `HUI-AI-MCP-001`), validates `src` origin against `allowedOrigins` upfront before accepting opaque sandbox `'null'` responses bound to `event.source === iframe.contentWindow`, performs the JSON-RPC 2.0 `ui/initialize` handshake (`HUI-AI-MCP-002` on timeout, negotiating `2026-01-26` or `2025-11-21`), and broadcasts dual-format `ui/notifications/host-context-changed` payloads (`params.styles.variables` plus flat compatibility tokens) whenever `data-theme`, `data-accent`, or `data-density` changes.
+
+Widget authors can consume host themes with zero external dependencies via `useMcpHostTheme()` from `@hopeui/ai/mcp-widget`, or load the optional unbundled `@modelcontextprotocol/ext-apps/app-bridge` via `loadMcpAppBridge()` from `@hopeui/ai/mcp-apps`.

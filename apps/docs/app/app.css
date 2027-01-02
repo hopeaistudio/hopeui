@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: MIT */
+@import 'tailwindcss';
+@import '@hopeui/tokens/tokens.css';
+@import '@hopeui/tokens/tailwind.css';
+@import '@hopeui/ui/styles.css';
+@import '@hopeui/shell/styles.css';
+@import '@hopeui/ai/styles.css';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/*
+ * Bridge all Fumadocs UI semantic CSS tokens directly to @hopeui/tokens RGB triplets
+ * so both Fumadocs chrome and embedded HopeUI primitives render from the same 2x4 theme matrix.
+ */
+:root,
+[data-theme='light'],
+[data-theme='dark'],
+.dark {
+  --color-fd-background: rgb(var(--color-surface));
+  --color-fd-foreground: rgb(var(--color-text-primary));
+  --color-fd-muted: rgb(var(--color-panel-bg-subtle));
+  --color-fd-muted-foreground: rgb(var(--color-surface-300));
+  --color-fd-popover: rgb(var(--color-panel-bg));
+  --color-fd-popover-foreground: rgb(var(--color-text-primary));
+  --color-fd-card: rgb(var(--color-panel-bg));
+  --color-fd-card-foreground: rgb(var(--color-text-primary));
+  --color-fd-border: rgb(var(--color-border));
+  --color-fd-primary: rgb(var(--color-accent-text));
+  --color-fd-primary-foreground: rgb(var(--color-on-accent));
+  --color-fd-secondary: rgb(var(--color-panel-bg-subtle));
+  --color-fd-secondary-foreground: rgb(var(--color-text-primary));
+  --color-fd-accent: rgb(var(--color-nav-active));
+  --color-fd-accent-foreground: rgb(var(--color-text-primary));
+  --color-fd-ring: rgb(var(--color-accent));
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+.dark #nd-sidebar,
+[data-theme='dark'] #nd-sidebar {
+  --color-fd-muted: rgb(var(--color-panel-bg-subtle));
+  --color-fd-secondary: rgb(var(--color-nav-active));
+  --color-fd-muted-foreground: rgb(var(--color-surface-300));
+}
+
+/* Align Fumadocs Shiki code blocks with @hopeui/tokens WCAG 2.1 AA code surface and comment contrast. */
+.dark figure.shiki,
+.dark figure.shiki pre,
+[data-theme='dark'] figure.shiki,
+[data-theme='dark'] figure.shiki pre {
+  background-color: rgb(var(--color-code-bg));
+}
+
+.shiki span[style*='#6a737d'] {
+  color: rgb(var(--color-syntax-comment)) !important;
+}
+
+/* Prevent Fumadocs prose code-block styles from altering embedded @hopeui/ai CodeBlock demos. */
+.not-fumadocs-codeblock pre {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}

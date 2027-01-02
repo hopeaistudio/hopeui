@@ -1,0 +1,13 @@
+dist/
+coverage/
+pnpm-lock.yaml
+*.tgz
+.tmp/
+_export/
+spec/
+debug/
+playwright-report/
+test-results/
+.source/
+.react-router/
+apps/*/build/

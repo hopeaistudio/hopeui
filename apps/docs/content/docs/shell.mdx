@@ -1,0 +1,58 @@
+---
+title: Enterprise Shell & Forms
+description: Composable AppShell layouts, virtualized ProTable, optional React Hook Form + Zod v4 forms, enterprise security dialogs, and marketing/docs blocks.
+---
+
+`@hopeui/shell` delivers production-ready enterprise application chrome, high-throughput data grids, high-risk confirmation workflows, and marketing/documentation page blocks while remaining **strictly orthogonal** to `@hopeui/ai` (zero cross-dependency and zero `@radix-ui/*` packages).
+
+## Live Enterprise & Marketing Showcase
+
+Interact with `PageHeader`, `SecurityBanner`, `ProTable` (search, sorting, density, row selection, batch actions), `MaskedText`, `WatermarkOverlay`, `NameConfirmDialog`, `FeatureGrid`, `CtaBanner`, and `Prose` below:
+
+<ShellShowcase />
+
+## Workspace Layouts
+
+The root `@hopeui/shell` entry exports 10 semantic layout components:
+
+- `AppShell` — responsive navigation rail, collapsible sidebar, top header, skip link, and persistent rail width.
+- `PageHeader`, `WorkspaceSwitcher`, `SplitPane` (`react-resizable-panels`), `SettingsLayout`, `MasterDetailLayout`, `AuthShell`, `StatusPage`, `ErrorBoundary`, and `NotificationBell`.
+
+## Virtualized `ProTable` (`@hopeui/shell/table`)
+
+`ProTable` pairs `@tanstack/react-table` v9 with `@tanstack/virtual-core` via a React Compiler-compliant `useSyncExternalStore` virtualizer hook that renders semantic top/bottom spacer `<tr>` elements so native table column sizing and screen-reader table navigation stay intact even at 10,000+ rows. Pair it with `useProTableUrlState` to keep sorting, filters, and pagination synced with your router search params.
+
+## Optional Form System (`@hopeui/shell/form`)
+
+To keep `react-hook-form` and `zod` strictly optional for consumers who only need layouts or tables, form primitives live exclusively under `@hopeui/shell/form` (never re-exported from the root `@hopeui/shell` entry):
+
+```tsx
+import { z } from 'zod';
+import { Form, FormField, useZodForm } from '@hopeui/shell/form';
+import { Button, Input } from '@hopeui/ui';
+
+const schema = z.object({
+  projectName: z.string().min(3, 'Enter at least 3 characters'),
+});
+
+export function CreateProjectForm() {
+  const form = useZodForm({ schema, defaultValues: { projectName: '' } });
+
+  return (
+    <Form form={form} onValidSubmit={(values) => console.log(values.projectName)}>
+      <FormField name="projectName" label="Project Name">
+        {(field) => <Input {...field} />}
+      </FormField>
+      <Button type="submit">Create Project</Button>
+    </Form>
+  );
+}
+```
+
+All form hooks avoid `form.watch()` in favor of React Compiler-compatible `useWatch` / `Controller` and raise coded `HUI-SHELL-FORM-001` diagnostics when required context or peers are missing.
+
+## Security Suite, Marketing & Docs Blocks
+
+- **`@hopeui/shell/security`**: `NameConfirmDialog` (`HUI-SHELL-CONFIRM-001`), `StepUpAuthDialog` (`HUI-SHELL-AUTH-001`), `OneTimeSecretReveal`, `MaskedText`, `AsyncOperationProgress`, `SecurityBanner`, and CSP-safe inline SVG `WatermarkOverlay`.
+- **`@hopeui/shell/marketing`**: `SiteHeader`, `HeroSection`, `FeatureGrid`, `PricingTable`, `FaqAccordion`, `CtaBanner`, and `SiteFooter`.
+- **`@hopeui/shell/docs`**: `Prose`, `DocsLayout`, and `TocNav`.

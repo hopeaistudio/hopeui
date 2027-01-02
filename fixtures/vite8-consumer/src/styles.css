@@ -1,0 +1,36 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import 'tailwindcss';
+@import '@hopeui/tokens/tokens.css';
+@import '@hopeui/tokens/tailwind.css';
+@import '@hopeui/ui/styles.css';
+@import '@hopeui/shell/styles.css';
+@import '@hopeui/ai/styles.css';
+@source not './**/__tests__/**';
+@source not './**/*.test.ts';
+@source not './**/*.test.tsx';
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}

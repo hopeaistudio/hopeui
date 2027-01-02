@@ -1,0 +1,51 @@
+---
+title: Core UI Primitives
+description: Accessible React 19 primitives built on Base UI, Tailwind CSS v4, and typed en-US / zh-CN localization.
+---
+
+`@hopeui/ui` exports **52 component subpaths** plus **5 infrastructure subpaths** (`provider`, `messages`, `render-bridge`, `utils`, and `table-columns`). All **50 interactive client subpaths** (48 interactive component subpaths plus `provider` and `table-columns`) preserve a leading `"use client"` directive, while **7 subpaths** are universal (no `"use client"`) for seamless React Server Components and static SSG compatibility: the 3 pure utility subpaths (`messages`, `render-bridge`, and `utils`) plus 4 stateless RSC-safe HTML primitives (`badge`, `form-grid`, `input`, and `skeleton`).
+
+## Live Bilingual Playground
+
+Toggle between `en-US` and `zh-CN` below. No Chinese strings are hardcoded in this documentation app; switching locales injects the runtime `zhCN` dictionary exported by `@hopeui/locales` into a scoped `<HopeProvider>`.
+
+<UiBilingualPlayground />
+
+## Subpath Imports & Tree Shaking
+
+Import components from their granular subpath exports or from the root entry:
+
+```tsx
+import { Button } from '@hopeui/ui/button';
+import { CopyButton } from '@hopeui/ui/copy-button';
+import { ConfirmDialog } from '@hopeui/ui/confirm-dialog';
+import { Pagination } from '@hopeui/ui/pagination';
+import { zhCN } from '@hopeui/locales';
+```
+
+## Polymorphic Composition (`render` & `asChild`)
+
+Interactive primitives built on Base UI expose the native `render` prop alongside a backward-compatible `asChild` bridge so links, triggers, and custom controls compose cleanly without nested interactive elements:
+
+```tsx
+import { Link } from 'react-router';
+import { Button, buttonVariants } from '@hopeui/ui/button';
+
+export function NavActions() {
+  return (
+    <div className="flex gap-2">
+      <Link to="/docs/tokens" className={buttonVariants({ variant: 'default' })}>
+        Contrast Workbench
+      </Link>
+      <Button render={<a href="https://github.com/hopeaistudio/hopeui" />} variant="outline">
+        GitHub
+      </Button>
+    </div>
+  );
+}
+```
+
+## Hooks & Localization
+
+- **`@hopeui/hooks`** provides 30 SSR-safe hooks including `useClipboard`, `useMediaQuery`, `useIntersectionObserver`, `useHotkeys`, `useStorageState`, `useDebouncedValue`, `useDebouncedCallback`, and cross-tab `useIdleLogout`.
+- **`@hopeui/locales`** exports `enUS` and `zhCN` with 244 typed keys spanning core UI, enterprise shell, security dialogs, marketing blocks, documentation chrome, and AI workflows.

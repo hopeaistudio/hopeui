@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build and test outputs
+.source/
+.react-router/
+dist/
+packages/*/dist/
+fixtures/*/dist/
+apps/*/build/
+coverage/
+packages/*/coverage/
+*.tgz
+*.tsbuildinfo
+
+# Temporary verification artifacts
+.tmp/
+playwright-report/
+test-results/
+
+# Local environment files
+.env
+.env.*
+.npmrc.local
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

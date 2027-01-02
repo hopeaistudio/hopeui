@@ -1,0 +1,100 @@
+---
+title: Getting Started
+description: Install HopeUI packages, wire Tailwind CSS v4 tokens, and configure HopeProvider for React 19 applications.
+---
+
+HopeUI is a modular, MIT-licensed React 19 design system built on Base UI (`@base-ui/react`) and Tailwind CSS v4. Its layered architecture keeps core primitives, enterprise workspace shells, and AI conversation components strictly decoupled so applications only pay for the layers they import.
+
+## Package Architecture
+
+| Layer | Package           | Responsibility                                                                                                                            |
+| ----- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| L0    | `@hopeui/core`    | Zero-dependency coded `HopeUIError`, cross-copy `isHopeUIError`, and SSR-safe browser guards.                                             |
+| L0    | `@hopeui/tokens`  | 2x4 WCAG 2.1 AA theme matrix, 3 density tiers, Tailwind v4 `@theme inline` bridge, and OKLCH custom accent generator (`./accent`).        |
+| L1    | `@hopeui/hooks`   | 30 SSR-safe React 19 hooks covering state, timers, DOM observers, storage, hotkeys, and cross-tab `useIdleLogout`.                        |
+| L1    | `@hopeui/locales` | Standalone typed `en-US` and `zh-CN` dictionaries (244 keys) with zero runtime dependencies.                                              |
+| L1    | `@hopeui/ui`      | 52 accessible UI primitives and 5 infrastructure subpaths built on Base UI and CVA.                                                       |
+| L2    | `@hopeui/shell`   | Enterprise layout chrome, virtualized `ProTable`, optional Zod v4 `./form`, security guards, and marketing/docs blocks.                   |
+| L3    | `@hopeui/ai`      | Zero-RxJS 31-event AG-UI runtime, OpenAI/Vercel adapters, sanitized GFM/KaTeX/Mermaid, Shiki `CodeBlock`, and MCP Apps `2026-01-26` host. |
+
+## Installation
+
+Install the layers your application needs alongside `react`, `react-dom`, and `tailwindcss`:
+
+```bash
+pnpm add @hopeui/core @hopeui/tokens @hopeui/hooks @hopeui/locales @hopeui/ui
+```
+
+Add `@hopeui/shell` for enterprise consoles or `@hopeui/ai` (which requires `zod` v4 as a peer dependency) for conversational and agentic workspaces. Both layers are strictly orthogonal and have zero dependency on each other:
+
+```bash
+pnpm add @hopeui/shell @hopeui/ai zod@^4.6.7
+```
+
+## Stylesheet Import Order
+
+Import Tailwind CSS v4 first, followed by `@hopeui/tokens` and each installed component package stylesheet:
+
+```css
+@import 'tailwindcss';
+@import '@hopeui/tokens/tokens.css';
+@import '@hopeui/tokens/tailwind.css';
+@import '@hopeui/ui/styles.css';
+@import '@hopeui/shell/styles.css';
+@import '@hopeui/ai/styles.css';
+```
+
+Every package stylesheet declares `@source './dist'` so Tailwind CSS v4 scans all emitted utility classes cleanly without extra bundler plugins.
+
+## Provider & Theme Initialization
+
+Call `initTheme()` on the client and wrap your application root with `HopeProvider`, `TooltipProvider`, and `ToastProvider`:
+
+```tsx
+import { useEffect } from 'react';
+import { initTheme } from '@hopeui/tokens';
+import { HopeProvider, ToastProvider, Toaster, TooltipProvider } from '@hopeui/ui';
+import { enUS } from '@hopeui/locales';
+
+export function AppRoot({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    initTheme({ defaultTheme: 'dark', defaultAccent: 'crimson' });
+  }, []);
+
+  return (
+    <HopeProvider locale="en-US" messages={enUS}>
+      <TooltipProvider>
+        <ToastProvider>
+          {children}
+          <Toaster />
+        </ToastProvider>
+      </TooltipProvider>
+    </HopeProvider>
+  );
+}
+```
+
+## Explore Sections
+
+<Cards>
+  <Card
+    title="Design Tokens & Contrast Workbench"
+    description="Switch the live 2x4 theme matrix and test custom HEX/RGB brand colors against WCAG 2.1 AA."
+    href="/docs/tokens"
+  />
+  <Card
+    title="Core UI Primitives"
+    description="Try interactive Base UI primitives and live en-US / zh-CN localization."
+    href="/docs/ui"
+  />
+  <Card
+    title="Enterprise Shell & Forms"
+    description="Explore AppShell, virtualized ProTable, security dialogs, and marketing/docs blocks."
+    href="/docs/shell"
+  />
+  <Card
+    title="AI & MCP Apps"
+    description="Inspect AG-UI streaming components, Shiki CodeBlock, Mermaid sanitizer, and MCP Apps 2026-01-26."
+    href="/docs/ai"
+  />
+</Cards>

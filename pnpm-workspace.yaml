@@ -1,0 +1,11 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+  - 'fixtures/*'
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@fontsource/inter@6.0.3'
+  - '@fontsource/jetbrains-mono@6.0.3'
