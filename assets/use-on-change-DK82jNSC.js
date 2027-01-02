@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{dt as t}from"./jsx-runtime-PocB0dwV.js";var n=r(t(),1);function e(r,t){return r===t?!0:Array.isArray(r)&&Array.isArray(t)?t.length===r.length&&r.every((r,n)=>e(r,t[n])):!1}function i(r,t,i=(r,t)=>!e(r,t)){let[a,o]=n.useState(r);i(a,r)&&(t(r,a),o(r))}export{e as n,i as t};
